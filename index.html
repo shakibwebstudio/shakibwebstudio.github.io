@@ -1,65 +1,36 @@
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      text-align: center;
-    }
-    nav { padding: 22px; color: #a5b4fc; }
-    main { padding: 90px 20px; }
-    h1 { font-size: 48px; }
-    h1 span { color: #818cf8; }
-    p { color: #cbd5e1; line-height: 1.8; }
-    .btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 13px 25px;
-      background: #6366f1;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-    }
-    section { padding: 35px 20px; }
-  </style>
-</head>
-<body>
-  <nav>MY PORTFOLIO</nav>
-
-  <main>
-    <h1>Hello, I'm <span>Your Name</span></h1>
-    <p>Welcome to my personal portfolio website.</p>
-    <p>I'm passionate about technology, creativity and learning.</p>
-    <a class="btn" href="#about">Explore More</a>
-  </main>
-
-  <section id="about">
-    <h2>About Me</h2>
-    <p>Write something about yourself here.</p>
-  </section>
-
-  <section>
-    <h2>My Skills</h2>
-    <p>HTML | CSS | JavaScript | Creativity</p>
-  </section>
-
-  <section>
-    <h2>My Projects</h2>
-    <p>My upcoming projects will appear here.</p>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p>Email: your-email@example.com</p>
-  </section>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shakib Web Studio | Web Design & Brand Identity Portfolio</title>
+<meta name="description" content="Portfolio of Shakib, an independent creative designer building websites, brand identities and digital experiences.">
+<link rel="canonical" href="https://shakibwebstudio.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Shakib Web Studio"><meta property="og:description" content="Designed with creativity. Built with purpose."><meta property="og:url" content="https://shakibwebstudio.com/"><meta property="og:image" content="https://shakibwebstudio.com/assets/images/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><a class="logo" href="#home">Shakib Web Studio</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#contact">Contact</a><a class="btn" href="#contact">Let’s Talk</a></nav></header>
+<main>
+<section id="home" class="hero"><div><h1>Turning Ideas Into Digital Experiences.</h1>
+<p>I’m Shakib, a creative designer passionate about building beautiful websites, meaningful brand identities, and engaging digital experiences that help businesses stand out.</p>
+<p><a class="btn" href="#portfolio">Explore My Work</a> <a class="btn ghost" href="#contact">Let’s Work Together</a></p>
+<p class="avail">Available for Freelance Projects</p><p class="social"></p></div>
+<figure><canvas id="turn" width="720" height="1280" role="img" aria-label="Shakib in a black suit and sunglasses, turning in a leather chair to face you"></canvas>
+<noscript><img src="assets/images/front.jpg" alt="Shakib seated in a black leather chair"></noscript>
+<figcaption><label for="scrub">Move or swipe sideways to turn the chair</label><input id="scrub" type="range" min="0" value="0"></figcaption></figure></section>
+<section id="about" class="light split"><h2>A Little About Me</h2><div><p class="big">I’m a creative designer who enjoys transforming ideas into meaningful digital experiences. My focus is on combining thoughtful design, modern technology, and creativity to build websites and visual identities that make a lasting impression.</p>
+<p>I’m Shakib, the person behind Shakib Web Studio. I start with what your business needs to say, design around that, and check the details before anything reaches you.</p></div></section>
+<section id="skills"><h2>Skills &amp; Expertise</h2><div class="cols" id="skillList"></div></section>
+<section id="portfolio" class="light"><h2>Featured Portfolio</h2><p>These are sample concepts, not client work. Real projects will replace them.</p><div id="filters"></div><div id="grid"></div></section>
+<section id="services"><h2>What I Can Do For You</h2><dl id="serviceList"></dl></section>
+<section id="process" class="light"><h2>How I Bring Ideas to Life</h2><ol id="steps"></ol></section>
+<section id="journey" class="split"><h2>My Creative Journey</h2><ul id="timeline"></ul></section>
+<section id="testimonials" class="light"><h2>Client Words</h2><div class="cols" id="quotes"></div></section>
+<section id="contact" class="split"><div><h2>Have a Project in Mind?</h2><p>Let’s turn your ideas into something extraordinary. Tell me about your project, and let’s create something meaningful together.</p><ul class="contacts"></ul></div>
+<form id="form" novalidate><label>Full Name<input name="name" required autocomplete="name"></label><label>Email Address<input name="email" type="email" required autocomplete="email"></label>
+<label>Project Type<select name="type" required><option value="">Choose one</option><option>Website Design</option><option>Landing Page</option><option>UI/UX Design</option><option>Brand / Logo</option><option>Graphic / Social</option></select></label>
+<label>Budget Range (optional)<input name="budget"></label><label>Project Description<textarea name="message" rows="5" required minlength="20"></textarea></label>
+<button class="btn">Send inquiry</button><p id="status" role="status"></p></form></section>
+</main>
+<footer><div><strong class="logo">Shakib Web Studio</strong><p>Designed with Creativity. Built with Purpose.</p><p>The independent studio of Shakib: web design and brand identity.</p></div>
+<p><a href="#about">About</a><br><a href="#portfolio">Portfolio</a><br><a href="#process">Process</a></p><p><a href="#services">Website &amp; landing pages<br>UI/UX design<br>Brand &amp; logo design<br>Graphic &amp; social design</a></p><div><ul class="contacts"></ul><p class="social"></p></div><p>© <span id="year">2026</span> Shakib Web Studio</p></footer>
+<dialog id="modal" aria-labelledby="mTitle"><button id="close">Close</button><div id="detail"></div><button id="prev">Previous</button> <button id="next">Next</button></dialog>
+<script src="js/script.js"></script></body></html>
