@@ -41,6 +41,12 @@ $$('.contacts').forEach(e => {
     <li>WhatsApp: <a href="${href('whatsapp', LINKS.whatsapp)}" target="_blank">Contact on WhatsApp</a></li>
     <li>Instagram: <a href="${LINKS.instagram}" target="_blank">Visit Instagram</a></li>
     <li>Facebook: <a href="${LINKS.facebook}" target="_blank">Visit Facebook</a></li>
+    <a href="https://www.linkedin.com/in/mr-shakib-al-hasan-6834ba324"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="LinkedIn">
+   <i class="fa-brands fa-linkedin"></i>
+</a>
   `;
 });
 $$('.social').forEach(e=>e.innerHTML=Object.entries(LINKS).filter(x=>x[1]).map(([k,v])=>`<a href="${href(k,v)}">${k}</a>`).join(''));
