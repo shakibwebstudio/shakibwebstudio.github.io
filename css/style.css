@@ -141,3 +141,56 @@ dialog{margin:auto;width:min(900px,94vw);max-height:90svh;padding:28px;backgroun
   }
 }
 
+/* ===== CONTACT ICON SIZE FIX ===== */
+
+#contact .contacts img {
+  display: block !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  max-width: 17px !important;
+  max-height: 17px !important;
+  object-fit: contain;
+}
+
+#contact .contact-icon {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 8px;
+  background: #8fa8ff0d;
+}
+
+#contact .contact-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff15;
+  border-radius: 8px;
+  background: transparent;
+  transition: .2s ease;
+}
+
+#contact .contact-info strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#contact .contact-arrow {
+  font-size: 13px;
+}
+
+#contact .contact-link:hover {
+  border-color: #8fa8ff;
+  background: #8fa8ff0c;
+  transform: translateX(3px);
+  box-shadow: none;
+}
+
+
