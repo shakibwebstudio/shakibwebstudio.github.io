@@ -112,3 +112,317 @@ all.forEach(x=>x.setAttribute('aria-invalid',bad.includes(x)));
 if(bad.length){const n={name:'Enter your name.',email:'Enter a valid email address.',type:'Choose a project type.',message:'Describe your project in at least 20 characters.'};s.textContent=bad.map(x=>n[x.name]).join(' ');bad[0].focus();return}
 if(!FORM_ENDPOINT){s.textContent='This form is not connected yet, so nothing was sent. Please use the contact details on this page.';return}
 s.textContent='Sending…';try{const r=await fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();s.textContent='Your inquiry was sent.'}catch{s.textContent='Your inquiry was not sent. Check your connection and try again.'}};
+
+
+/* ===== FUN ZONE INTERACTIONS ===== */
+
+(() => {
+  const get = id => document.getElementById(id);
+
+  // 01. QUICK QUIZ
+
+  const questions = [
+    {
+      question: "Which planet is known as the Red Planet?",
+      options: ["Venus", "Mars", "Jupiter", "Mercury"],
+      answer: 1,
+      info: "Mars is known as the Red Planet because of its reddish surface."
+    },
+    {
+      question: "How many sides does an octagon have?",
+      options: ["Five", "Six", "Eight", "Ten"],
+      answer: 2,
+      info: "An octagon is a polygon with eight sides."
+    },
+    {
+      question: "What does CSS mainly control on a website?",
+      options: [
+        "Visual style and layout",
+        "Website domain",
+        "Server database",
+        "Internet connection"
+      ],
+      answer: 0,
+      info: "CSS controls the appearance and layout of web pages."
+    },
+    {
+      question: "Which is the largest ocean on Earth?",
+      options: ["Atlantic", "Indian", "Arctic", "Pacific"],
+      answer: 3,
+      info: "The Pacific Ocean is the largest ocean on Earth."
+    },
+    {
+      question: "How many minutes are in 1.5 hours?",
+      options: ["60", "75", "90", "120"],
+      answer: 2,
+      info: "1.5 hours equals 90 minutes."
+    }
+  ];
+
+  const quizQuestion = get("quiz-question");
+  const quizOptions = get("quiz-options");
+  const quizFeedback = get("quiz-feedback");
+  const quizAction = get("quiz-action");
+  const quizProgress = get("quiz-progress");
+
+  if (quizQuestion && quizOptions && quizFeedback &&
+      quizAction && quizProgress) {
+
+    let index = 0;
+    let score = 0;
+    let answered = false;
+    let started = false;
+
+    function showQuestion() {
+      const q = questions[index];
+      answered = false;
+
+      quizQuestion.textContent = q.question;
+      quizOptions.innerHTML = "";
+      quizFeedback.textContent = "";
+      quizProgress.textContent =
+        `Question ${index + 1} of ${questions.length}`;
+
+      quizAction.textContent = "Choose an answer";
+      quizAction.disabled = true;
+
+      q.options.forEach((option, i) => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+          if (answered) return;
+
+          answered = true;
+
+          const correct = i === q.answer;
+
+          if (correct) score++;
+
+          [...quizOptions.children].forEach((btn, n) => {
+            btn.disabled = true;
+
+            if (n === q.answer) {
+              btn.classList.add("is-correct");
+            } else if (n === i) {
+              btn.classList.add("is-wrong");
+            }
+          });
+
+          quizFeedback.textContent = correct
+            ? "Correct! " + q.info
+            : "Not quite. " + q.info;
+
+          quizAction.disabled = false;
+          quizAction.textContent =
+            index === questions.length - 1
+              ? "See my result"
+              : "Next question";
+        });
+
+        quizOptions.appendChild(button);
+      });
+    }
+
+    function showResult() {
+      quizQuestion.textContent =
+        `You scored ${score} out of ${questions.length}!`;
+
+      quizOptions.innerHTML = "";
+
+      quizProgress.textContent = "Quiz completed";
+
+      quizFeedback.textContent =
+        score === 5
+          ? "Perfect score! You're a quiz master!"
+          : score >= 3
+            ? "Great job! Keep learning and exploring."
+            : "Nice try! Practice makes progress.";
+
+      quizAction.textContent = "Play again";
+      quizAction.disabled = false;
+
+      started = false;
+    }
+
+    quizQuestion.textContent =
+      "Ready for five quick questions?";
+
+    quizProgress.textContent = "5 questions";
+    quizAction.textContent = "Start Quiz";
+
+    quizAction.addEventListener("click", () => {
+      if (!started) {
+        index = 0;
+        score = 0;
+        started = true;
+        showQuestion();
+        return;
+      }
+
+      if (!answered) return;
+
+      if (index < questions.length - 1) {
+        index++;
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+  }
+
+  // 02. NUMBER HUNT
+
+  const guessInput = get("guess-input");
+  const guessButton = get("guess-submit");
+  const guessReset = get("guess-reset");
+  const guessFeedback = get("guess-feedback");
+
+  if (guessInput && guessButton && guessReset && guessFeedback) {
+
+    let secretNumber;
+    let attempts;
+    let finished;
+
+    function resetGame() {
+      secretNumber = Math.floor(Math.random() * 20) + 1;
+      attempts = 5;
+      finished = false;
+
+      guessInput.value = "";
+      guessInput.disabled = false;
+      guessButton.disabled = false;
+      guessReset.hidden = true;
+
+      guessFeedback.textContent =
+        "You have 5 attempts. Make your first guess!";
+    }
+
+    function makeGuess() {
+      if (finished) return;
+
+      const value = guessInput.value.trim();
+      const guess = Number(value);
+
+      if (
+        value === "" ||
+        !Number.isInteger(guess) ||
+        guess < 1 ||
+        guess > 20
+      ) {
+        guessFeedback.textContent =
+          "Enter a whole number between 1 and 20.";
+        return;
+      }
+
+      attempts--;
+
+      if (guess === secretNumber) {
+        guessFeedback.textContent =
+          `Amazing! You found ${secretNumber} in ${5 - attempts} attempt(s)!`;
+        finished = true;
+      } else if (attempts === 0) {
+        guessFeedback.textContent =
+          `Game over! The secret number was ${secretNumber}.`;
+        finished = true;
+      } else {
+        guessFeedback.textContent =
+          `${guess < secretNumber ? "Go higher!" : "Go lower!"} ${attempts} attempts left.`;
+      }
+
+      guessInput.value = "";
+
+      if (finished) {
+        guessInput.disabled = true;
+        guessButton.disabled = true;
+        guessReset.hidden = false;
+      }
+    }
+
+    guessButton.addEventListener("click", makeGuess);
+
+    guessInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") makeGuess();
+    });
+
+    guessReset.addEventListener("click", resetGame);
+
+    resetGame();
+  }
+
+  // 03. RANDOM CHALLENGE
+
+  const challenges = [
+    "Explain something you learned today in 30 seconds.",
+    "Sketch a logo using only two shapes.",
+    "Write a creative story in just six words.",
+    "Learn one new keyboard shortcut today.",
+    "Teach a friend one useful thing you know.",
+    "Design a tiny poster for an imaginary event.",
+    "List three questions you want to explore.",
+    "Describe your favourite app in three words.",
+    "Create a simple drawing in two minutes.",
+    "Learn five new English words today."
+  ];
+
+  const challengeButton = get("challenge-button");
+  const challengeText = get("challenge-text");
+
+  let previousChallenge = -1;
+
+  if (challengeButton && challengeText) {
+    challengeButton.addEventListener("click", () => {
+      let next;
+
+      do {
+        next = Math.floor(Math.random() * challenges.length);
+      } while (
+        next === previousChallenge &&
+        challenges.length > 1
+      );
+
+      previousChallenge = next;
+      challengeText.textContent = challenges[next];
+    });
+  }
+
+  // 04. SECRET SURPRISE
+
+  const surprises = [
+    "Small progress is still progress. Keep going!",
+    "Your next great idea might start with an experiment.",
+    "Take a little break. Your brain deserves it.",
+    "Curiosity looks good on you!",
+    "Send someone a kind message and make their day.",
+    "A new day means a new chance to create something.",
+    "You are capable of learning more than you think.",
+    "Plot twist: you are doing better than you realise!"
+  ];
+
+  const surpriseButton = get("surprise-button");
+  const surpriseText = get("surprise-text");
+
+  let previousSurprise = -1;
+
+  if (surpriseButton && surpriseText) {
+    surpriseButton.addEventListener("click", () => {
+      let next;
+
+      do {
+        next = Math.floor(Math.random() * surprises.length);
+      } while (
+        next === previousSurprise &&
+        surprises.length > 1
+      );
+
+      previousSurprise = next;
+      surpriseText.textContent = surprises[next];
+    });
+  }
+
+})();
+
+
