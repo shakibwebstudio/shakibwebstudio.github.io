@@ -35,17 +35,45 @@ $('#steps').innerHTML=STEPS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).jo
 $('#timeline').innerHTML=JOURNEY.map(t=>`<li><h3>${t}</h3><p>Placeholder: add your real details here.</p></li>`).join('');
 $('#quotes').innerHTML=[1,2,3].map(n=>`<blockquote><p>Placeholder for future client feedback.</p><p>○ Client photo<br><strong>Client name ${n}</strong><br>Project category</p></blockquote>`).join('');
 const href=(k,v)=>k==='email'?'mailto:'+v:k==='whatsapp'?'https://wa.me/'+v.replace(/\D/g,''):v;
+
 $$('.contacts').forEach(e => {
+  const contactItems = [
+    {key:'email', label:'Email', value:LINKS.email, icon:'gmail', text:LINKS.email},
+    {key:'whatsapp', label:'WhatsApp', value:LINKS.whatsapp, icon:'whatsapp', text:'Chat on WhatsApp'},
+    {key:'instagram', label:'Instagram', value:LINKS.instagram, icon:'instagram', text:'Visit Instagram'},
+    {key:'facebook', label:'Facebook', value:LINKS.facebook, icon:'facebook', text:'Visit Facebook'},
+    {key:'linkedin', label:'LinkedIn', value:LINKS.linkedin, icon:'linkedin', text:'Visit LinkedIn'},
+    {key:'adobeStock', label:'Adobe Stock', value:LINKS.adobeStock, icon:'adobe', text:'Visit Adobe Stock'}
+  ].filter(item => item.value);
+
   e.innerHTML = `
-    <li>Name: Md Shakib Al Hasan</li>
-    <li>Email: <a href="mailto:${LINKS.email}">${LINKS.email}</a></li>
-    <li>WhatsApp: <a href="${href('whatsapp', LINKS.whatsapp)}" target="_blank">Contact on WhatsApp</a></li>
-    <li>Instagram: <a href="${LINKS.instagram}" target="_blank">Visit Instagram</a></li>
-    <li>Facebook: <a href="${LINKS.facebook}" target="_blank">Visit Facebook</a></li>
-   <li>LinkedIn: <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">Visit LinkedIn</a></li>
-   <li>Adobe Stock: <a href="${LINKS.adobeStock}" target="_blank" rel="noopener noreferrer">Visit Adobe Stock</a></li>
+    <li class="contact-name">
+      <span class="contact-initials">MS</span>
+      <span>
+        <strong>Md Shakib Al Hasan</strong>
+        <small>Creative Designer & Web Developer</small>
+      </span>
+    </li>
+    ${contactItems.map(item => `
+      <li>
+        <a class="contact-link"
+           href="${href(item.key, item.value)}"
+           ${item.key !== 'email' ? 'target="_blank" rel="noopener noreferrer"' : ''}>
+          <span class="contact-icon">
+            <img src="https://cdn.simpleicons.org/${item.icon}/eeece8"
+                 alt="" aria-hidden="true">
+          </span>
+          <span class="contact-info">
+            <small>${item.label}</small>
+            <strong>${item.text}</strong>
+          </span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    `).join('')}
   `;
 });
+
 $$('.social').forEach(e=>e.innerHTML=Object.entries(LINKS).filter(x=>x[1]).map(([k,v])=>`<a href="${href(k,v)}">${k}</a>`).join(''));
 $('#year').textContent=new Date().getFullYear();
 let shown=PROJECTS,cur=0;const modal=$('#modal');
