@@ -1,6 +1,17 @@
 // ===== EDIT YOUR DETAILS HERE =====
-const FORM_ENDPOINT = ""; // e.g. https://formspree.io/f/yourid
-const LINKS = {email:"",whatsapp:"",instagram:"",facebook:"",linkedin:"",behance:"",dribbble:""};
+
+const FORM_ENDPOINT = "";
+
+const LINKS = {
+  email: "mohammadshakib3500@gmail.com",
+  whatsapp: "+8801872083071",
+  instagram: "https://www.instagram.com/hijibiji_hijibiji_0_0?lqvp=MTNnMHJxY2tvdW4xdQ==",
+  facebook: "https://www.facebook.com/share/1L1qEZniRi/",
+  linkedin: "",
+  behance: "",
+  dribbble: ""
+};
+
 const PROJECTS = [
 ["Café website","Website Design","A warm, menu-first site for an imagined café.","Make the menu and hours quick to find."],
 ["App launch page","Landing Page Design","A single-goal page for an imagined app.","Lead the eye to one sign-up action."],
