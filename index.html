@@ -21,6 +21,137 @@
 <p>I’m Shakib, the person behind Shakib Web Studio. I start with what your business needs to say, design around that, and check the details before anything reaches you.</p></div></section>
 <section id="skills"><h2>Skills &amp; Expertise</h2><div class="cols" id="skillList"></div></section>
 <section id="portfolio" class="light"><h2>Featured Portfolio</h2><p>These are sample concepts, not client work. Real projects will replace them.</p><div id="filters"></div><div id="grid"></div></section>
+
+<!-- ===== FUN ZONE ===== -->
+
+<section id="fun-zone">
+
+  <div class="fun-intro">
+    <span class="fun-kicker">EXPLORE • PLAY • LEARN</span>
+
+    <h2>The Fun Zone</h2>
+
+    <p>
+      A little break from the ordinary.
+      Challenge your mind, test your knowledge
+      and discover something unexpected.
+    </p>
+  </div>
+
+  <div class="fun-grid">
+
+    <!-- 01. QUICK QUIZ -->
+    <article class="fun-card">
+      <div class="fun-card-head">
+        <span class="fun-number">01 / QUIZ</span>
+        <span class="fun-symbol" aria-hidden="true">?</span>
+      </div>
+
+      <h3>Quick Quiz</h3>
+      <p>Five questions. One score. How much do you know?</p>
+
+      <div class="fun-widget">
+        <p id="quiz-progress">5 questions</p>
+        <h3 id="quiz-question">
+          Ready for five quick questions?
+        </h3>
+
+        <div id="quiz-options" class="quiz-options"></div>
+
+        <p id="quiz-feedback" class="fun-feedback"
+           aria-live="polite"></p>
+
+        <button id="quiz-action" class="fun-button" type="button">
+          Start Quiz
+        </button>
+      </div>
+    </article>
+
+    <!-- 02. NUMBER HUNT -->
+    <article class="fun-card">
+      <div class="fun-card-head">
+        <span class="fun-number">02 / GAME</span>
+        <span class="fun-symbol" aria-hidden="true">#</span>
+      </div>
+
+      <h3>Number Hunt</h3>
+      <p>Guess the secret number between 1 and 20.</p>
+
+      <div class="fun-widget">
+        <label for="guess-input">Your guess</label>
+
+        <div class="guess-controls">
+          <input id="guess-input"
+                 type="number"
+                 min="1"
+                 max="20"
+                 placeholder="1–20">
+
+          <button id="guess-submit" class="fun-button" type="button">
+            Guess
+          </button>
+
+          <button id="guess-reset" class="fun-button"
+                  type="button" hidden>
+            Restart
+          </button>
+        </div>
+
+        <p id="guess-feedback" class="fun-feedback"
+           aria-live="polite">
+          Loading game...
+        </p>
+      </div>
+    </article>
+
+    <!-- 03. RANDOM CHALLENGE -->
+    <article class="fun-card">
+      <div class="fun-card-head">
+        <span class="fun-number">03 / CHALLENGE</span>
+        <span class="fun-symbol" aria-hidden="true">✦</span>
+      </div>
+
+      <h3>Random Challenge</h3>
+      <p>Ready to try something new? Get a random challenge.</p>
+
+      <div class="fun-widget">
+        <div id="challenge-text" class="fun-challenge">
+          Your next challenge is waiting...
+        </div>
+
+        <button id="challenge-button" class="fun-button"
+                type="button">
+          Generate Challenge ↗
+        </button>
+      </div>
+    </article>
+
+    <!-- 04. SECRET SURPRISE -->
+    <article class="fun-card">
+      <div class="fun-card-head">
+        <span class="fun-number">04 / SURPRISE</span>
+        <span class="fun-symbol" aria-hidden="true">✧</span>
+      </div>
+
+      <h3>Secret Surprise</h3>
+      <p>Something unexpected is waiting behind this button.</p>
+
+      <div class="fun-widget">
+        <div id="surprise-text" class="fun-surprise">
+          Ready to discover something?
+        </div>
+
+        <button id="surprise-button" class="fun-button"
+                type="button">
+          Reveal Surprise ↗
+        </button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== END FUN ZONE ===== -->
 <section id="services"><h2>What I Can Do For You</h2><dl id="serviceList"></dl></section>
 <section id="process" class="light"><h2>How I Bring Ideas to Life</h2><ol id="steps"></ol></section>
 <section id="journey" class="split"><h2>My Creative Journey</h2><ul id="timeline"></ul></section>
