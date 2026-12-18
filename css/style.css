@@ -194,3 +194,101 @@ dialog{margin:auto;width:min(900px,94vw);max-height:90svh;padding:28px;backgroun
 }
 
 
+/* ===== FOOTER CONTACT ICON FIX ===== */
+
+footer .contacts {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 280px);
+  margin-top: 10px;
+}
+
+footer .contacts .contact-name {
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+footer .contacts .contact-initials {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  font-size: .9rem;
+  border-radius: 8px;
+}
+
+footer .contacts .contact-name strong {
+  display: block;
+  font-size: .9rem;
+}
+
+footer .contacts .contact-name small {
+  font-size: .68rem;
+}
+
+footer .contacts .contact-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #ffffff12;
+  border-radius: 7px;
+  background: transparent;
+  transition: .2s ease;
+}
+
+footer .contacts .contact-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  flex: 0 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #8fa8ff0c;
+}
+
+footer .contacts .contact-icon img {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  max-height: 15px !important;
+  object-fit: contain;
+}
+
+footer .contacts .contact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+footer .contacts .contact-info small {
+  display: block;
+  color: #999;
+  font-size: .68rem;
+}
+
+footer .contacts .contact-info strong {
+  display: block;
+  color: var(--bone);
+  font-size: .76rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+footer .contacts .contact-arrow {
+  font-size: 12px;
+  color: var(--blue);
+}
+
+footer .contacts .contact-link:hover {
+  border-color: var(--blue);
+  background: #8fa8ff0c;
+  transform: translateX(2px);
+  box-shadow: none;
+}
+
