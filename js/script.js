@@ -42,6 +42,7 @@ $$('.contacts').forEach(e => {
     <li>Instagram: <a href="${LINKS.instagram}" target="_blank">Visit Instagram</a></li>
     <li>Facebook: <a href="${LINKS.facebook}" target="_blank">Visit Facebook</a></li>
    <li>LinkedIn: <a href="${LINKS.linkedin}" target="_blank" rel="noopener noreferrer">Visit LinkedIn</a></li>
+adobeStock: "https://stock.adobe.com/contributor/212941940/Lush%20Lense",
   `;
 });
 $$('.social').forEach(e=>e.innerHTML=Object.entries(LINKS).filter(x=>x[1]).map(([k,v])=>`<a href="${href(k,v)}">${k}</a>`).join(''));
