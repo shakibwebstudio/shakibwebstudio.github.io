@@ -7,7 +7,7 @@ const LINKS = {
   whatsapp: "+8801872083071",
   instagram: "https://www.instagram.com/hijibiji_hijibiji_0_0?lqvp=MTNnMHJxY2tvdW4xdQ==",
   facebook: "https://www.facebook.com/share/1L1qEZniRi/",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/mr-shakib-al-hasan-6834ba324",
   behance: "",
   dribbble: ""
 };
