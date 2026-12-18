@@ -34,7 +34,15 @@ $('#steps').innerHTML=STEPS.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).jo
 $('#timeline').innerHTML=JOURNEY.map(t=>`<li><h3>${t}</h3><p>Placeholder: add your real details here.</p></li>`).join('');
 $('#quotes').innerHTML=[1,2,3].map(n=>`<blockquote><p>Placeholder for future client feedback.</p><p>○ Client photo<br><strong>Client name ${n}</strong><br>Project category</p></blockquote>`).join('');
 const href=(k,v)=>k==='email'?'mailto:'+v:k==='whatsapp'?'https://wa.me/'+v.replace(/\D/g,''):v;
-$$('.contacts').forEach(e=>e.innerHTML=Object.entries(LINKS).map(([k,v])=>`<li>${k[0].toUpperCase()+k.slice(1)}: ${v?`<a href="${href(k,v)}">${v}</a>`:'to be added'}</li>`).join(''));
+$$('.contacts').forEach(e => {
+  e.innerHTML = `
+    <li>Name: Md Shakib Al Hasan</li>
+    <li>Email: <a href="mailto:${LINKS.email}">${LINKS.email}</a></li>
+    <li>WhatsApp: <a href="${href('whatsapp', LINKS.whatsapp)}" target="_blank">Contact on WhatsApp</a></li>
+    <li>Instagram: <a href="${LINKS.instagram}" target="_blank">Visit Instagram</a></li>
+    <li>Facebook: <a href="${LINKS.facebook}" target="_blank">Visit Facebook</a></li>
+  `;
+});
 $$('.social').forEach(e=>e.innerHTML=Object.entries(LINKS).filter(x=>x[1]).map(([k,v])=>`<a href="${href(k,v)}">${k}</a>`).join(''));
 $('#year').textContent=new Date().getFullYear();
 let shown=PROJECTS,cur=0;const modal=$('#modal');
