@@ -109,8 +109,28 @@ const bad=all.filter(x=>!x.checkValidity()||(x.required&&!x.value.trim())||(x.na
 all.forEach(x=>x.setAttribute('aria-invalid',bad.includes(x)));
 if(bad.length){const n={name:'Enter your name.',email:'Enter a valid email address.',type:'Choose a project type.',message:'Describe your project in at least 20 characters.'};s.textContent=bad.map(x=>n[x.name]).join(' ');bad[0].focus();return}
 if(!FORM_ENDPOINT){s.textContent='This form is not connected yet, so nothing was sent. Please use the contact details on this page.';return}
-s.textContent='Sending…';try{const r=await fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();s.textContent='Your inquiry was sent.'}catch{s.textContent='Your inquiry was not sent. Check your connection and try again.'}};
+s.textContent = 'Sending…';
 
+try {
+  const r = await fetch(FORM_ENDPOINT, {
+    method: 'POST',
+    body: JSON.stringify(
+      Object.fromEntries(new FormData(f))
+    ),
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    }
+  });
+
+  if (!r.ok) throw new Error('Submission failed');
+
+  f.reset();
+  s.textContent = 'Your inquiry was sent.';
+
+} catch (error) {
+  s.textContent = 'Your inquiry was not sent. Please try again.';
+}
 
 /* ===== FUN ZONE INTERACTIONS ===== */
 
