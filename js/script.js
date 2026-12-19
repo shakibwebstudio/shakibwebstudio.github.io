@@ -131,6 +131,7 @@ try {
 } catch (error) {
   s.textContent = 'Your inquiry was not sent. Please try again.';
 }
+};
 
 /* ===== FUN ZONE INTERACTIONS ===== */
 
