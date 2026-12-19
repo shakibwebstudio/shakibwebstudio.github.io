@@ -1,0 +1,58 @@
+/* ===== Bangladesh waving flag: hero background ===== */
+
+/* The hero becomes the container. isolation keeps the flag behind the content
+   but above the hero's own background colour. */
+#home {
+  position: relative;
+  isolation: isolate;
+}
+
+.bd-flag-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;      /* never blocks clicks or the chair drag */
+  background: #04281f;
+}
+
+.bd-flag-bg .strip {
+  position: absolute;
+  top: -6%;
+  height: 112%;
+  overflow: hidden;
+  animation: bdWave 4s ease-in-out infinite, bdShade 4s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.bd-flag-bg .strip > i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: block;
+}
+
+@keyframes bdWave {
+  0%, 100% { transform: translateY(-3%); }
+  50%      { transform: translateY(3%); }
+}
+
+@keyframes bdShade {
+  0%, 100% { filter: brightness(1.12); }
+  50%      { filter: brightness(.62); }
+}
+
+/* Soft dark layer on the left so the heading stays easy to read */
+.bd-flag-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,0) 100%);
+}
+
+/* Paused when the hero is off screen (JS adds this class) */
+.bd-flag-bg.is-paused .strip { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-flag-bg .strip { animation: none; }
+}
