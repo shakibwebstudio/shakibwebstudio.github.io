@@ -1,1 +1,164 @@
 
+
+[
+  {
+    "question": "What is the capital of Japan?",
+    "options": ["Seoul", "Tokyo", "Beijing", "Bangkok"],
+    "answer": 1,
+    "hint": "It is one of the world's largest metropolitan areas.",
+    "explanation": "Tokyo is the capital of Japan.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which is the largest planet in our Solar System?",
+    "options": ["Earth", "Mars", "Jupiter", "Saturn"],
+    "answer": 2,
+    "hint": "It is a gas giant.",
+    "explanation": "Jupiter is the largest planet in our Solar System.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many continents are commonly recognized?",
+    "options": ["Five", "Six", "Seven", "Eight"],
+    "answer": 2,
+    "hint": "Asia is one of them.",
+    "explanation": "The commonly taught model recognizes seven continents.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which ocean is the largest?",
+    "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
+    "answer": 2,
+    "hint": "It covers a vast area between Asia and the Americas.",
+    "explanation": "The Pacific Ocean is the largest ocean on Earth.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Who wrote Romeo and Juliet?",
+    "options": ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
+    "answer": 1,
+    "hint": "He was an English playwright.",
+    "explanation": "William Shakespeare wrote Romeo and Juliet.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which country is famous for the Eiffel Tower?",
+    "options": ["Italy", "France", "Germany", "Spain"],
+    "answer": 1,
+    "hint": "Its capital is Paris.",
+    "explanation": "The Eiffel Tower is located in Paris, France.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the currency of the United Kingdom?",
+    "options": ["Euro", "Dollar", "Pound sterling", "Yen"],
+    "answer": 2,
+    "hint": "Its symbol is £.",
+    "explanation": "The official currency is the pound sterling.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which animal is known as the King of the Jungle?",
+    "options": ["Tiger", "Lion", "Elephant", "Leopard"],
+    "answer": 1,
+    "hint": "It is famous for its mane.",
+    "explanation": "The lion is popularly called the King of the Jungle.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many days are there in a leap year?",
+    "options": ["364", "365", "366", "367"],
+    "answer": 2,
+    "hint": "February has 29 days in this year.",
+    "explanation": "A leap year has 366 days.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Venus", "Mars", "Mercury", "Neptune"],
+    "answer": 1,
+    "hint": "Its surface contains iron oxide.",
+    "explanation": "Mars appears red because of iron oxide on its surface.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the capital of Australia?",
+    "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+    "answer": 2,
+    "hint": "It is not Sydney or Melbourne.",
+    "explanation": "Canberra is the capital of Australia.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which language is primarily spoken in Brazil?",
+    "options": ["Spanish", "Portuguese", "French", "English"],
+    "answer": 1,
+    "hint": "Portugal is the European country associated with this language.",
+    "explanation": "Portuguese is the official language of Brazil.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which is the smallest prime number?",
+    "options": ["0", "1", "2", "3"],
+    "answer": 2,
+    "hint": "It is the only even prime number.",
+    "explanation": "Two is the smallest prime number.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which bird is commonly associated with delivering messages?",
+    "options": ["Eagle", "Pigeon", "Parrot", "Owl"],
+    "answer": 1,
+    "hint": "Homing varieties were historically used for communication.",
+    "explanation": "Homing pigeons have historically carried messages.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the freezing point of water at standard pressure?",
+    "options": ["0°C", "10°C", "32°C", "100°C"],
+    "answer": 0,
+    "hint": "It is the same temperature as 32°F.",
+    "explanation": "Water freezes at 0°C under standard pressure.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which country is known as the Land of the Rising Sun?",
+    "options": ["China", "Japan", "Thailand", "South Korea"],
+    "answer": 1,
+    "hint": "It is an island country in East Asia.",
+    "explanation": "Japan is traditionally called the Land of the Rising Sun.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "How many colors are traditionally named in a rainbow?",
+    "options": ["Five", "Six", "Seven", "Eight"],
+    "answer": 2,
+    "hint": "The sequence starts with red and ends with violet.",
+    "explanation": "A traditional rainbow description identifies seven colors.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which is the tallest land animal?",
+    "options": ["Elephant", "Giraffe", "Camel", "Horse"],
+    "answer": 1,
+    "hint": "It has a very long neck.",
+    "explanation": "The giraffe is the tallest living land animal.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "What is the capital of Canada?",
+    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "answer": 2,
+    "hint": "It is in Ontario.",
+    "explanation": "Ottawa is the capital of Canada.",
+    "difficulty": "easy"
+  },
+  {
+    "question": "Which instrument measures temperature?",
+    "options": ["Barometer", "Thermometer", "Compass", "Hygrometer"],
+    "answer": 1,
+    "hint": "It is commonly used to check body temperature.",
+    "explanation": "A thermometer measures temperature.",
+    "difficulty": "easy"
+  }
+]
