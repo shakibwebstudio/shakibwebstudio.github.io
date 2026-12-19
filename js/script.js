@@ -1,7 +1,5 @@
 // ===== EDIT YOUR DETAILS HERE =====
-
-const FORM_ENDPOINT = "";
-
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/mohammadshakib3500@gmail.com";
 const LINKS = {
   email: "mohammadshakib3500@gmail.com",
   whatsapp: "+8801872083071",
