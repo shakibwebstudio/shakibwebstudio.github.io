@@ -148,7 +148,7 @@ s.textContent='Sending…';try{const r=await fetch(FORM_ENDPOINT,{method:'POST',
 
       try {
         const response = await fetch(
-          "./quiz-data/quiz-question-bank-1000.json"
+          "./quiz-data/general-knowledge.json"
         );
 
         if (!response.ok) {
