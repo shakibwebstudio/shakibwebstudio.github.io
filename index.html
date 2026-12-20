@@ -169,4 +169,71 @@
 <dialog id="modal" aria-labelledby="mTitle"><button id="close">Close</button><div id="detail"></div><button id="prev">Previous</button> <button id="next">Next</button></dialog>
 <script src="js/script.js"></script>
 <script src="js/flag-bg.js" defer></script>
+  
+<!-- Background Music Player -->
+<audio id="bgMusic" src="my-music.mp3" loop preload="none"></audio>
+
+<button
+  id="musicToggle"
+  type="button"
+  aria-label="Play background music"
+  title="Play music"
+  style="
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    width: 52px;
+    height: 52px;
+    border: 1px solid #7cff70;
+    border-radius: 50%;
+    background: #101010;
+    color: #7cff70;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(124,255,112,.3);
+  ">
+  ▶
+</button>
+
+<script>
+(function () {
+  const audio = document.getElementById("bgMusic");
+  const button = document.getElementById("musicToggle");
+
+  if (!audio || !button) return;
+
+  // Music volume: 50%
+  audio.volume = 0.50;
+
+  button.addEventListener("click", async function () {
+    if (audio.paused) {
+      try {
+        await audio.play();
+
+        button.textContent = "♫";
+        button.setAttribute(
+          "aria-label",
+          "Pause background music"
+        );
+        button.title = "Pause music";
+
+      } catch (error) {
+        alert("Music could not play. Please check your MP3 file.");
+      }
+
+    } else {
+      audio.pause();
+
+      button.textContent = "▶";
+      button.setAttribute(
+        "aria-label",
+        "Play background music"
+      );
+      button.title = "Play music";
+    }
+  });
+})();
+</script>
+
 </body></html>
